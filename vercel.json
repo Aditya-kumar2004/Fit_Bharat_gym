@@ -1,0 +1,44 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend/server.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "fit-bharat-elevate/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "backend/server.js"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "fit-bharat-elevate/assets/$1"
+    },
+    {
+      "src": "/logo.png",
+      "dest": "fit-bharat-elevate/logo.png"
+    },
+    {
+      "src": "/favicon.ico",
+      "dest": "fit-bharat-elevate/favicon.ico"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "fit-bharat-elevate/index.html"
+    }
+  ],
+  "env": {
+    "NODE_ENV": "production"
+  }
+}

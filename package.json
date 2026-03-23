@@ -1,0 +1,9 @@
+{
+  "name": "fit-bharat-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "cd fit-bharat-elevate && npm install && npm run build",
+    "install-all": "npm install && cd backend && npm install && cd ../fit-bharat-elevate && npm install"
+  }
+}
